@@ -40,12 +40,13 @@ export const contactSchema = z
       "Other Enquiry",
     ]),
 
+    website: z.string().optional(),
+
     message: z
       .string()
       .trim()
       .min(10, "Please enter at least 10 characters.")
       .max(3000, "Message cannot exceed 3000 characters."),
-    website: z.string().max(0, "Invalid form submission."),
   })
   .strict();
 

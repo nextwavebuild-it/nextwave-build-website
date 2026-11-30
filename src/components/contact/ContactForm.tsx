@@ -11,7 +11,6 @@ type ContactFormData = {
   programme: string;
   subject: string;
   message: string;
-  website: string;
 };
 
 type ContactApiResponse = {
@@ -26,7 +25,6 @@ const initialFormData: ContactFormData = {
   programme: "",
   subject: "",
   message: "",
-  website: "",
 };
 
 export default function ContactForm() {
@@ -102,25 +100,12 @@ export default function ContactForm() {
           programme: formData.programme,
           subject: formData.subject,
           message: formData.message.trim(),
-          website: formData.website,
         }),
       });
 
       const result: ContactApiResponse | null = await response
         .json()
         .catch(() => null);
-
-      if (response.status === 429) {
-        const retryAfter = Number(response.headers.get("Retry-After"));
-        const waitMinutes = Math.ceil(retryAfter / 60);
-
-        setStatus(
-          Number.isFinite(retryAfter) && retryAfter > 0
-            ? `Too many enquiries. Please try again in ${waitMinutes} ${waitMinutes === 1 ? "minute" : "minutes"}.`
-            : "Too many enquiries. Please try again later.",
-        );
-        return;
-      }
 
       // Handle unsuccessful submission
       if (!response.ok || result?.success !== true) {
@@ -160,21 +145,6 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       aria-busy={isSubmitting}
     >
-      {/* Honeypot: must remain empty. */}
-      <div hidden aria-hidden="true" style={{ display: "none" }}>
-        <label htmlFor="contact-website">Leave this field empty</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          autoComplete="off"
-          tabIndex={-1}
-          value={formData.website}
-          onChange={(event) => updateField("website", event.target.value)}
-          disabled={isSubmitting}
-        />
-      </div>
-
       {/* Full Name */}
       <div className={styles.formGroup}>
         <label htmlFor="contact-name">

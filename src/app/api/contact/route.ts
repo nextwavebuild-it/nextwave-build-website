@@ -2,26 +2,35 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 import { contactSchema } from "@/lib/contact-validation";
-import {
-  ContactSecurityError,
-  validateContactOrigin,
-  validateContactContentType,
-  readContactBody,
-  enforceContactRateLimit,
-} from "@/lib/contact-security";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    // Reject unauthorized origins and unsupported request formats.
-    validateContactOrigin(request);
-    validateContactContentType(request);
+    // Accept JSON form submissions.
+    if (
+      request.headers
+        .get("content-type")
+        ?.split(";")[0]
+        .trim()
+        .toLowerCase() !== "application/json"
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Invalid request format." },
+        { status: 415 },
+      );
+    }
 
-    // Enforce the actual streamed request size before JSON parsing.
-    const body = await readContactBody(request);
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, message: "Invalid request data." },
+        { status: 400 },
+      );
+    }
 
-    // Validate all fields, including the empty honeypot.
     const validation = contactSchema.safeParse(body);
 
     if (!validation.success) {
@@ -55,9 +64,6 @@ export async function POST(request: Request) {
 
     const { fullName, email, phone, programme, subject, message } =
       validation.data;
-
-    // Reserve submission quota before attempting email delivery.
-    await enforceContactRateLimit(request, email);
 
     const resend = new Resend(apiKey);
 
@@ -145,8 +151,7 @@ Source: https://nextwavebuild.com/contact
       <table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:14px;">
 
         <tr>
-          <td style="padding:12px;background:#f5f5f5;border-bottom:1px solid #dddddd;font-weight:bold;width:35%;">
-            Full Name
+          <td style="padding:12px;background:#f5f5f5;border-bottom:1px solid #dddddd;font-weight:bold;width:35%;">            Full Name
           </td>
           <td style="padding:12px;border-bottom:1px solid #dddddd;overflow-wrap:anywhere;">
             ${safeName}
@@ -254,20 +259,7 @@ Source: https://nextwavebuild.com/contact
       },
       { status: 200 },
     );
-  } catch (error) {
-    if (error instanceof ContactSecurityError) {
-      const headers = new Headers({ "Cache-Control": "no-store" });
-
-      if (error.retryAfter !== undefined) {
-        headers.set("Retry-After", String(error.retryAfter));
-      }
-
-      return NextResponse.json(
-        { success: false, message: error.message },
-        { status: error.status, headers },
-      );
-    }
-
+  } catch {
     console.error("Unexpected contact form API error.");
 
     return NextResponse.json(
