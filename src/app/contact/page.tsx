@@ -71,11 +71,14 @@ export default function ContactPage() {
               className={styles.brand}
               aria-label="NextWave Build homepage"
             >
-              <span className={styles.brandIcon}>N</span>
-
-              <span className={styles.brandName}>
-                NextWave <span>Build</span>
-              </span>
+              <Image
+                src="/logo.png"
+                alt="NextWave Build"
+                width={2048}
+                height={426}
+                className={styles.brandLogo}
+                priority
+              />
             </Link>
 
             <Link href="/" className={styles.backLink}>

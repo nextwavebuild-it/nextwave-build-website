@@ -873,3 +873,18 @@
     animation: none;
   }
 }
+
+.brandLogo {
+  display: block;
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .brandLogo {
+    width: 170px;
+    height: auto;
+  }
+}
