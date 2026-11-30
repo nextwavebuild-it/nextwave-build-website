@@ -5,6 +5,8 @@ import Ticker from "@/components/home/Ticker";
 import Flagships from "@/components/home/Flagships";
 import Method from "@/components/home/Method";
 import WhyNextWave from "@/components/home/WhyNextWave";
+import GoogleReviews from "@/components/home/GoogleReviews";
+import FAQSection from "@/components/home/FAQSection";
 import Contact from "@/components/home/Contact";
 
 const BASE_URL = "https://nextwavebuild.com";
@@ -53,6 +55,8 @@ export default function Home() {
       <Flagships />
       <Method />
       <WhyNextWave />
+      <GoogleReviews />
+      <FAQSection />
       <Contact />
     </main>
   );

@@ -40,6 +40,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${BASE_URL}/blog`,
     },
+    {
+      url: `${BASE_URL}/contact`,
+    },
   ];
 
   // ==========================================

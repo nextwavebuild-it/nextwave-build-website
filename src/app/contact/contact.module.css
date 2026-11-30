@@ -1,0 +1,875 @@
+/* ==========================================
+   NEXTWAVE BUILD — CONTACT PAGE
+========================================== */
+
+.contactPage {
+  --contact-lime: #d9fe66;
+  --contact-dark: #101214;
+  --contact-white: #f4f1e9;
+  --contact-muted: #aeb5b6;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  background: var(--contact-dark);
+  color: var(--contact-white);
+
+  font-family: var(--body, "DM Sans", Arial, sans-serif);
+}
+
+.contactPage,
+.contactPage * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   LEFT BRAND PANEL
+========================================== */
+
+.brandPanel {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  min-width: 0;
+  height: 100vh;
+  height: 100svh;
+
+  padding: clamp(30px, 4vw, 80px);
+
+  background: var(--contact-lime);
+  color: var(--contact-dark);
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Top Badge */
+
+.brandBadge {
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 12px 18px;
+
+  background: var(--contact-dark);
+  color: var(--contact-lime);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  transform: rotate(-7deg);
+}
+
+/* Main Brand Heading */
+
+.brandHeading {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+}
+
+.brandHeading p {
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--display, "Barlow Condensed", "Arial Narrow", sans-serif);
+
+  font-size: clamp(65px, 6.5vw, 120px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.brandHeading p span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--contact-dark);
+}
+
+/* Bottom Description */
+
+.brandDescription {
+  position: relative;
+  z-index: 2;
+
+  max-width: 300px;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   DECORATIVE N LOGO
+========================================== */
+
+.brandPanel .decorativeLogo {
+  position: absolute;
+  z-index: 1;
+
+  right: -15%;
+  bottom: -24%;
+
+  display: block;
+
+  width: clamp(320px, 37vw, 620px);
+  height: auto;
+
+  max-width: none;
+  max-height: none;
+
+  object-fit: contain;
+
+  transform: rotate(-6deg);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Decorative Circles */
+
+.circleOuter,
+.circleInner {
+  position: absolute;
+  z-index: 0;
+
+  border: 1px solid rgba(16, 18, 20, 0.22);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.circleOuter {
+  width: 620px;
+  height: 620px;
+
+  right: -220px;
+  bottom: -270px;
+}
+
+.circleInner {
+  width: 460px;
+  height: 460px;
+
+  right: -140px;
+  bottom: -190px;
+}
+
+/* ==========================================
+   RIGHT FORM PANEL
+========================================== */
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 48px clamp(24px, 5vw, 100px);
+
+  background: var(--contact-dark);
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ==========================================
+   TOP NAVIGATION
+========================================== */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin-bottom: 35px;
+}
+
+.contactPage .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--contact-white);
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 9px;
+
+  background: var(--contact-lime);
+  color: var(--contact-dark);
+
+  font-family: var(--display, "Barlow Condensed", sans-serif);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.brandName {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+
+  white-space: nowrap;
+}
+
+.brandName > span {
+  color: var(--contact-lime);
+  font-weight: 500;
+}
+
+/* Back to Home */
+
+.contactPage .backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding-bottom: 7px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+
+  color: var(--contact-white);
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.contactPage .backLink:hover {
+  color: var(--contact-lime);
+  border-color: var(--contact-lime);
+}
+
+/* ==========================================
+   FORM HEADING
+========================================== */
+
+.formHeading {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--contact-white);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--contact-lime);
+}
+
+.formHeading h1 {
+  margin: 8px 0 12px;
+  padding: 0;
+
+  font-family: var(--display, "Barlow Condensed", sans-serif);
+  font-size: clamp(44px, 4vw, 64px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+
+  color: var(--contact-white);
+}
+
+.formHeading p {
+  margin: 0;
+  padding: 0;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: var(--contact-muted);
+}
+
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  width: 100%;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 7px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Labels */
+
+.formGroup label {
+  display: block;
+
+  margin: 0;
+
+  color: var(--contact-white);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+.formGroup label span {
+  color: var(--contact-lime);
+}
+
+/* Input Fields */
+
+.contactForm input,
+.contactForm select,
+.contactForm textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 15px;
+
+  border: 1px solid #4a5158;
+  border-radius: 0;
+
+  outline: none;
+
+  background: #24282b;
+  color: var(--contact-white);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color-scheme: dark;
+
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.contactForm input::placeholder,
+.contactForm textarea::placeholder {
+  color: #8e969c;
+  opacity: 1;
+}
+
+/* Focus State */
+
+.contactForm input:focus,
+.contactForm select:focus,
+.contactForm textarea:focus {
+  border-color: var(--contact-lime);
+
+  background: #292e32;
+
+  box-shadow: 0 0 0 2px rgba(217, 254, 102, 0.1);
+}
+
+/* Dropdown */
+
+.contactForm select {
+  appearance: none;
+
+  padding-right: 40px;
+
+  cursor: pointer;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9fe66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+}
+
+.contactForm select option {
+  background: #24282b;
+  color: var(--contact-white);
+}
+
+/* Message */
+
+.contactForm textarea {
+  min-height: 115px;
+  max-height: 350px;
+
+  resize: vertical;
+}
+
+.characterCount {
+  align-self: flex-end;
+
+  font-size: 10px;
+  color: var(--contact-muted);
+}
+
+/* Autofill */
+
+.contactForm input:-webkit-autofill,
+.contactForm input:-webkit-autofill:hover,
+.contactForm input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f1e9;
+
+  -webkit-box-shadow: 0 0 0 1000px #24282b inset;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.contactForm .submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 15px 22px;
+
+  border: 1px solid var(--contact-lime);
+  border-radius: 0;
+
+  background: var(--contact-lime);
+  color: var(--contact-dark);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background-color 250ms ease,
+    transform 250ms ease;
+}
+
+.contactForm .submitButton:hover {
+  background: #edffae;
+  color: var(--contact-dark);
+}
+
+.submitButton svg {
+  flex-shrink: 0;
+
+  transition: transform 250ms ease;
+}
+
+.submitButton:hover svg {
+  transform: translateX(5px);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid var(--contact-lime);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   FORM STATUS
+========================================== */
+
+.formNotice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(217, 254, 102, 0.4);
+
+  background: rgba(217, 254, 102, 0.04);
+
+  color: var(--contact-white);
+}
+
+.formNotice svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--contact-lime);
+}
+
+.formNotice p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.requiredNote {
+  margin: 0;
+
+  color: var(--contact-muted);
+
+  font-size: 11px;
+}
+
+/* ==========================================
+   SUPPORT FOOTER
+========================================== */
+
+.supportFooter {
+  margin-top: 28px;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+
+  text-align: center;
+
+  color: var(--contact-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.supportFooter a {
+  color: var(--contact-white);
+
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: color 250ms ease;
+}
+
+.supportFooter a:hover {
+  color: var(--contact-lime);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .brandPanel {
+    padding: 40px;
+  }
+
+  .brandHeading p {
+    font-size: clamp(60px, 6.4vw, 90px);
+  }
+
+  .formPanel {
+    padding: 40px 30px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 900px) {
+  .contactPage {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    position: relative;
+    top: auto;
+
+    height: auto;
+    min-height: 320px;
+
+    padding: 30px 6%;
+
+    gap: 30px;
+  }
+
+  .brandBadge {
+    font-size: 9px;
+
+    padding: 9px 13px;
+  }
+
+  .brandHeading p {
+    font-size: clamp(52px, 10vw, 85px);
+  }
+
+  .brandDescription {
+    max-width: 230px;
+
+    font-size: 12px;
+  }
+
+  .brandPanel .decorativeLogo {
+    width: clamp(220px, 48vw, 380px);
+
+    right: -8%;
+    bottom: -30%;
+  }
+
+  .circleOuter {
+    width: 420px;
+    height: 420px;
+
+    right: -160px;
+    bottom: -220px;
+  }
+
+  .circleInner {
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    bottom: -160px;
+  }
+
+  .formPanel {
+    padding: 35px 6% 50px;
+  }
+
+  .formContainer {
+    max-width: 550px;
+  }
+
+  .topBar {
+    margin-bottom: 30px;
+  }
+
+  .formHeading h1 {
+    font-size: 48px;
+  }
+}
+
+/* ==========================================
+   SMALL PHONES
+========================================== */
+
+@media (max-width: 480px) {
+  .brandPanel {
+    min-height: 300px;
+  }
+
+  .brandHeading p {
+    font-size: clamp(45px, 12vw, 58px);
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .brandName {
+    font-size: 16px;
+  }
+
+  .brandIcon {
+    width: 33px;
+    height: 33px;
+
+    font-size: 26px;
+  }
+
+  .contactPage .backLink {
+    font-size: 9px;
+  }
+
+  .topBar {
+    gap: 12px;
+  }
+
+  .contactForm input,
+  .contactForm select,
+  .contactForm textarea {
+    font-size: 16px;
+  }
+
+  .formHeading h1 {
+    font-size: 44px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .contactPage *,
+  .contactPage *::before,
+  .contactPage *::after {
+    transition: none;
+    animation: none;
+  }
+
+  .submitButton:hover svg {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   CONTACT FORM — SUBMISSION STATES
+========================================== */
+
+/* Disabled submit button */
+
+.contactForm .submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.contactForm .submitButton:disabled:hover {
+  background: var(--contact-lime);
+}
+
+/* Disabled form fields */
+
+.contactForm input:disabled,
+.contactForm select:disabled,
+.contactForm textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Loading spinner */
+
+.loadingSpinner {
+  display: inline-block;
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  border: 2px solid rgba(16, 18, 20, 0.25);
+  border-top-color: #101214;
+
+  border-radius: 50%;
+
+  animation: contactSpin 0.7s linear infinite;
+}
+
+@keyframes contactSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success notice */
+
+.successNotice {
+  background: rgba(213, 255, 102, 0.06);
+  border-color: rgba(213, 255, 102, 0.45);
+}
+
+.successNotice svg,
+.successNotice strong {
+  color: #d5ff66;
+}
+
+/* Error notice */
+
+.errorNotice {
+  background: rgba(239, 68, 68, 0.06);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.errorNotice svg,
+.errorNotice strong {
+  color: #f87171;
+}
+
+/* Status message typography */
+
+.formNotice strong {
+  display: block;
+  margin-bottom: 5px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.formNotice p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingSpinner {
+    animation: none;
+  }
+}

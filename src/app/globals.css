@@ -860,8 +860,113 @@ section {
   color: #e0e5ff;
 }
 
+/* ==========================================
+   NEXTWAVE — CIRCULAR CONTACT CTA BUTTON
+========================================== */
+
 .call .cta {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+
+  width: 240px;
+  height: 240px;
+  min-height: 240px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  padding: 24px;
+  gap: 16px;
+
+  background: var(--acid);
+  color: var(--black);
+  border: 1px solid var(--acid);
+
+  font-family: var(--body);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
   white-space: nowrap;
+
+  transition:
+    transform 350ms ease,
+    background-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* Large Arrow */
+.call .cta span {
+  display: block;
+  font-size: 65px;
+  font-weight: 400;
+  line-height: 1;
+
+  transition: transform 350ms ease;
+}
+
+/* Desktop Hover Effect */
+@media (hover: hover) and (pointer: fine) {
+  .call .cta:hover {
+    background: #edffae;
+    transform: scale(1.06);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .call .cta:hover span {
+    transform: translate(6px, -6px);
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .call .cta {
+    width: 190px;
+    height: 190px;
+    min-height: 190px;
+    font-size: 18px;
+    gap: 12px;
+  }
+
+  .call .cta span {
+    font-size: 48px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .call .cta {
+    display: flex;
+
+    width: 170px;
+    height: 170px;
+    min-height: 170px;
+
+    margin: 30px auto 0;
+    padding: 20px;
+    gap: 10px;
+
+    font-size: 16px;
+  }
+
+  .call .cta span {
+    font-size: 42px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .call .cta,
+  .call .cta span {
+    transition: none;
+  }
+
+  .call .cta:hover,
+  .call .cta:hover span {
+    transform: none;
+  }
 }
 
 .footer {
@@ -4073,4 +4178,52 @@ section {
   .nw-card-interactive:hover {
     transform: none;
   }
+}
+
+/* ==========================================
+   NEXTWAVE — FAQ REGISTRATION LINK
+========================================== */
+
+#faq a.faq-registration-link {
+  color: #d5ff66;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 250ms ease;
+}
+
+#faq a.faq-registration-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   NEXTWAVE — FAQ CONTACT BUTTON
+========================================== */
+
+#faq .faq-contact-btn {
+  background: transparent;
+  color: #d5ff66;
+  border: 1px solid #d5ff66;
+  text-decoration: none;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+#faq .faq-contact-btn:hover {
+  background: #d5ff66;
+  color: #101214;
+}
+
+#faq .faq-contact-btn svg {
+  color: inherit;
+  stroke: currentColor;
+}
+
+#faq .faq-contact-btn:hover svg {
+  color: #101214;
+  stroke: #101214;
 }
