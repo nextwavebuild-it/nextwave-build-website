@@ -1,0 +1,98 @@
+[
+  {
+    "id": "usa",
+    "name": "USA",
+    "x": 26.70493922793609,
+    "y": 22.66615287802221,
+    "offsetX": -8,
+    "offsetY": 7
+  },
+  {
+    "id": "canada",
+    "name": "Canada",
+    "x": 27.852101084766563,
+    "y": 13.360176503838025,
+    "offsetX": -5,
+    "offsetY": -9
+  },
+  {
+    "id": "uk",
+    "name": "UK",
+    "x": 49.46916047749516,
+    "y": 14.468768317406964,
+    "offsetX": -6,
+    "offsetY": -10
+  },
+  {
+    "id": "europe",
+    "name": "Europe",
+    "x": 53.295391450827346,
+    "y": 16.646586918658095,
+    "offsetX": 5,
+    "offsetY": -12
+  },
+  {
+    "id": "africa",
+    "name": "Africa",
+    "x": 55.31700913705833,
+    "y": 46.41423695826302,
+    "offsetX": -7,
+    "offsetY": 12
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "x": 64.04633686873879,
+    "y": 32.221455789316515,
+    "offsetX": 4,
+    "offsetY": -10
+  },
+  {
+    "id": "saudi-arabia",
+    "name": "Saudi Arabia",
+    "x": 61.51184757014592,
+    "y": 33.12150549386927,
+    "offsetX": -4,
+    "offsetY": 10
+  },
+  {
+    "id": "pakistan",
+    "name": "Pakistan",
+    "x": 67.24572587766897,
+    "y": 28.74658350282195,
+    "offsetX": 7,
+    "offsetY": -18
+  },
+  {
+    "id": "india",
+    "name": "India",
+    "x": 70.38555812464065,
+    "y": 35.38917018984222,
+    "offsetX": 5,
+    "offsetY": 12
+  },
+  {
+    "id": "asia",
+    "name": "Asia",
+    "x": 73.96744306042196,
+    "y": 19.526907417637418,
+    "offsetX": 8,
+    "offsetY": -10
+  },
+  {
+    "id": "australia",
+    "name": "Australia",
+    "x": 83.9882186891397,
+    "y": 67.82589755952418,
+    "offsetX": 2,
+    "offsetY": 12
+  },
+  {
+    "id": "south-america",
+    "name": "South America",
+    "x": 34.28068362289095,
+    "y": 60.699879953236746,
+    "offsetX": -8,
+    "offsetY": 12
+  }
+]

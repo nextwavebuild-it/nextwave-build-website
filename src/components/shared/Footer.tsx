@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ACTIVE_GEOGRAPHIC_LINKS } from "@/data/geographic-links";
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -46,6 +48,23 @@ export default function Footer() {
             <a href="mailto:support@nextwavebuild.com">Support</a>
           </div>
 
+          {/* Geographic Locations Section */}
+          {ACTIVE_GEOGRAPHIC_LINKS.length > 0 && (
+            <div>
+              <h4>Explore by Location</h4>
+
+              {ACTIVE_GEOGRAPHIC_LINKS.map((location) => (
+                <Link
+                  key={location.id}
+                  href={location.href}
+                  className="transition-colors duration-200 hover:text-[#D5FF66]!"
+                >
+                  {location.name}
+                </Link>
+              ))}
+            </div>
+          )}
+
           {/* Legal Documents Section */}
           <div>
             <h4>Information</h4>
@@ -78,7 +97,7 @@ export default function Footer() {
 
         {/* Footer Bottom */}
         <div className="end">
-          <span>© 2026 NextWave Build. All rights reserved.</span>
+          <span>&copy; 2026 NextWave Build. All rights reserved.</span>
 
           <span>Learn. Practise. Build.</span>
         </div>

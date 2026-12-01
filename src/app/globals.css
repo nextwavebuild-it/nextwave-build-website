@@ -977,10 +977,12 @@ section {
 
 .footgrid {
   display: grid;
-
-  grid-template-columns: 1.4fr 0.7fr 0.8fr 0.8fr;
-
+  grid-template-columns: 1.4fr 0.7fr 0.8fr 1fr 1fr;
   gap: 30px;
+}
+
+.footgrid > div {
+  min-width: 0;
 }
 
 .footer p {
@@ -3367,9 +3369,9 @@ section {
 
   .footgrid {
     display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    column-gap: 12px !important;
-    row-gap: 35px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    row-gap: 30px !important;
   }
 
   /* Logo and description occupy full width */
@@ -3410,7 +3412,7 @@ section {
 /* Extra-small phones */
 @media (max-width: 360px) {
   .footgrid {
-    column-gap: 7px !important;
+    column-gap: 16px !important;
   }
 
   .footer h4 {
