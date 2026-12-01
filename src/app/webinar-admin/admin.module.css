@@ -1,0 +1,943 @@
+.loginPage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 40px 20px;
+  background: #101214;
+  color: #f5f6f3;
+}
+
+.backgroundGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(213, 255, 102, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(213, 255, 102, 0.035),
+      transparent 40%
+    );
+}
+
+.loginContainer {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 36px;
+}
+
+.loginCard {
+  width: 100%;
+  padding: 38px 32px 26px;
+  background: #191c1f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.loginHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.securityIcon {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  color: #d5ff66;
+  border: 1px solid rgba(213, 255, 102, 0.2);
+  background: rgba(213, 255, 102, 0.07);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #d5ff66;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.heading {
+  font-family: inherit;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+  color: #f5f6f3;
+  margin: 0 0 12px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a4aaad;
+  margin: 0 auto;
+  max-width: 320px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e1e4e2;
+}
+
+.inputWrapper {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid #343a3d;
+  border-radius: 10px;
+  background: #111416;
+  color: #858e94;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: #d5ff66;
+  box-shadow: 0 0 0 3px rgba(213, 255, 102, 0.07);
+}
+
+.inputWrapper > svg {
+  flex-shrink: 0;
+}
+
+.inputWrapper input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 0;
+  background: transparent;
+  color: #f5f6f3;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+.inputWrapper input::placeholder {
+  color: #737c81;
+}
+
+.passwordToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #929b9f;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.passwordToggle:hover {
+  color: #d5ff66;
+}
+
+.passwordToggle:focus-visible {
+  outline: 2px solid #d5ff66;
+  border-radius: 5px;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 10px;
+  background: #d5ff66;
+  color: #101214;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #e2ff94;
+  transform: translateY(-1px);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #d5ff66;
+  outline-offset: 4px;
+}
+
+.submitButton:disabled,
+.passwordToggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 8px;
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.06);
+  font-size: 13px;
+}
+
+.errorMessage svg {
+  flex-shrink: 0;
+}
+
+.securityNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #858e94;
+  font-size: 12px;
+}
+
+.footerText {
+  color: #777e82;
+  font-size: 12px;
+  text-align: center;
+  margin: 25px 0 0;
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .loginPage {
+    padding: 28px 16px;
+  }
+
+  .loginCard {
+    padding: 28px 22px 22px;
+    border-radius: 18px;
+  }
+
+  .logo {
+    width: 200px;
+    margin-bottom: 28px;
+  }
+
+  .heading {
+    font-size: 25px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitButton,
+  .inputWrapper {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   WEBINAR LEADS DASHBOARD
+========================================== */
+
+.dashboardPage {
+  min-height: 100svh;
+  background: #101214;
+  color: #f5f6f3;
+  font-family: inherit;
+}
+
+.dashboardHeader {
+  background: #191c1f;
+  border-bottom: 1px solid #303437;
+}
+
+.dashboardHeaderInner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboardHeaderInner .dashboardLogo {
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.dashboardContainer {
+  width: 100%;
+  max-width: 1600px;
+  padding: 42px 32px 24px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.dashboardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.dashboardEyebrow {
+  display: block;
+  color: #d5ff66;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.dashboardHeading {
+  font-family: inherit;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #f5f6f3;
+  margin: 0 0 12px;
+}
+
+.dashboardCampaign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9ca5ab;
+  font-size: 13px;
+}
+
+.dashboardCampaign svg {
+  color: #d5ff66;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   DASHBOARD BUTTONS
+========================================== */
+
+.dashboardPage .dashboardPrimaryButton,
+.dashboardPage .dashboardSecondaryButton,
+.dashboardPage .dashboardLogoutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.dashboardPage .dashboardPrimaryButton {
+  border: 1px solid #d5ff66;
+  background: #d5ff66;
+  color: #101214;
+}
+
+.dashboardPage .dashboardPrimaryButton:hover:not(:disabled) {
+  background: #e2ff94;
+  border-color: #e2ff94;
+}
+
+.dashboardPage .dashboardSecondaryButton,
+.dashboardPage .dashboardLogoutButton {
+  background: #202427;
+  border: 1px solid #373e42;
+  color: #e6e9e8;
+}
+
+.dashboardPage .dashboardSecondaryButton:hover:not(:disabled),
+.dashboardPage .dashboardLogoutButton:hover:not(:disabled) {
+  background: #2a3033;
+  border-color: #d5ff66;
+  color: #d5ff66;
+}
+
+.dashboardPage button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dashboardPage button:focus-visible,
+.dashboardPage a:focus-visible,
+.dashboardPage select:focus-visible {
+  outline: 2px solid #d5ff66;
+  outline-offset: 3px;
+}
+
+.dashboardLogoutWrapper {
+  position: relative;
+}
+
+.dashboardLogoutError {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 220px;
+  padding: 10px;
+  margin-top: 8px;
+  background: #291b1b;
+  border: 1px solid #573434;
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 12px;
+  z-index: 5;
+}
+
+/* ==========================================
+   STATISTICS CARDS
+========================================== */
+
+.dashboardStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.dashboardStatCard {
+  padding: 24px;
+  min-width: 0;
+  background: #191c1f;
+  border: 1px solid #303437;
+  border-radius: 16px;
+}
+
+.dashboardStatIcon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(213, 255, 102, 0.07);
+  border: 1px solid rgba(213, 255, 102, 0.15);
+  color: #d5ff66;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.dashboardStatLabel {
+  color: #a4adb2;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.dashboardStatValue {
+  display: block;
+  color: #d5ff66;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REGISTRATION PANEL
+========================================== */
+
+.dashboardPanel {
+  background: #191c1f;
+  border: 1px solid #303437;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.dashboardPanelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+}
+
+.dashboardPanelHeading h2 {
+  font-family: inherit;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #f5f6f3;
+  margin: 0 0 6px;
+}
+
+.dashboardPanelHeading p {
+  font-size: 13px;
+  color: #9ca5ab;
+  margin: 0;
+}
+
+.dashboardRecordCount {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a4adb2;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+.dashboardFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 24px 24px;
+}
+
+.dashboardSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #373e42;
+  border-radius: 9px;
+  background: #101214;
+  padding: 0 13px;
+  color: #89939a;
+}
+
+.dashboardSearch:focus-within {
+  border-color: #d5ff66;
+  box-shadow: 0 0 0 3px rgba(213, 255, 102, 0.06);
+}
+
+.dashboardSearch svg {
+  flex-shrink: 0;
+}
+
+.dashboardSearch input {
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f5f6f3;
+  font-family: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+.dashboardSearch input::placeholder {
+  color: #7d878e;
+}
+
+.dashboardSelect {
+  min-height: 44px;
+  padding: 10px 34px 10px 13px;
+  background: #101214;
+  border: 1px solid #373e42;
+  border-radius: 9px;
+  color: #e5e8e6;
+  font-family: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.dashboardSelect option {
+  background: #191c1f;
+  color: #f5f6f3;
+}
+
+/* ==========================================
+   LEADS TABLE
+========================================== */
+
+.dashboardTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #41494d #191c1f;
+}
+
+.dashboardTable {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboardTable thead {
+  background: #131618;
+}
+
+.dashboardTable th {
+  padding: 16px 20px;
+  border-top: 1px solid #303437;
+  border-bottom: 1px solid #303437;
+  color: #a4adb2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dashboardTable td {
+  padding: 20px;
+  border-bottom: 1px solid #2b3033;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b6bfc4;
+  overflow-wrap: anywhere;
+}
+
+.dashboardTable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.dashboardTable .dashboardLeadName {
+  color: #f5f6f3;
+  font-weight: 600;
+}
+
+.dashboardInterest {
+  display: inline-block;
+  padding: 5px 10px;
+  background: rgba(213, 255, 102, 0.08);
+  border: 1px solid rgba(213, 255, 102, 0.18);
+  border-radius: 6px;
+  color: #d5ff66;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashboardInterest[data-interest="E-Commerce"] {
+  background: rgba(147, 197, 253, 0.08);
+  border-color: rgba(147, 197, 253, 0.18);
+  color: #93c5fd;
+}
+
+.dashboardInterest[data-interest="Dropshipping"] {
+  background: rgba(253, 186, 116, 0.08);
+  border-color: rgba(253, 186, 116, 0.18);
+  color: #fdba74;
+}
+
+.dashboardPage .dashboardContactLink {
+  color: #c3ccd0;
+  text-decoration: none;
+}
+
+.dashboardPage .dashboardContactLink:hover {
+  color: #d5ff66;
+  text-decoration: underline;
+}
+
+.dashboardDate {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   EMPTY AND ERROR STATES
+========================================== */
+
+.dashboardEmpty {
+  min-height: 280px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid #303437;
+}
+
+.dashboardEmpty > svg {
+  color: #879296;
+  margin-bottom: 20px;
+}
+
+.dashboardEmpty h3 {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  color: #e7ebe8;
+  margin: 0 0 10px;
+}
+
+.dashboardEmpty p {
+  max-width: 380px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #909ba0;
+  margin: 0;
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.dashboardPagination {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboardPagination p {
+  color: #929da3;
+  font-size: 12px;
+  margin: 0;
+}
+
+.dashboardPageControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboardPaginationButton,
+.dashboardPaginationDisabled {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #373e42;
+  border-radius: 7px;
+  background: #202427;
+  color: #dfe5e3;
+  text-decoration: none;
+}
+
+.dashboardPage .dashboardPaginationButton:hover {
+  border-color: #d5ff66;
+  color: #d5ff66;
+}
+
+.dashboardPaginationDisabled {
+  opacity: 0.35;
+}
+
+.dashboardPageNumber {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d5ff66;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.dashboardFooter {
+  padding: 30px 0 10px;
+  color: #777f84;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE STYLES
+========================================== */
+
+@media (max-width: 1024px) {
+  .dashboardStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardHeaderInner {
+    padding: 16px 24px;
+  }
+
+  .dashboardContainer {
+    padding: 32px 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboardHeaderInner {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .dashboardHeaderInner .dashboardLogo {
+    width: 155px;
+  }
+
+  .dashboardContainer {
+    padding: 28px 16px 16px;
+  }
+
+  .dashboardTitleRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .dashboardStats {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .dashboardStatCard {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .dashboardStatIcon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+
+  .dashboardStatLabel {
+    font-size: 12px;
+  }
+
+  .dashboardStatValue {
+    font-size: 30px;
+  }
+
+  .dashboardPanelHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .dashboardFilters {
+    padding: 0 18px 18px;
+    gap: 9px;
+  }
+
+  .dashboardSearch {
+    flex-basis: 100%;
+  }
+
+  .dashboardSelect {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dashboardPagination {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .dashboardPageControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dashboardEmpty {
+    min-height: 240px;
+  }
+
+  .dashboardPage .dashboardLogoutButton {
+    min-height: 38px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboardPage button {
+    transition: none;
+  }
+
+  .dashboardPage .spinner {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   CSV EXPORT BUTTON
+========================================== */
+
+.dashboardPage a.dashboardPrimaryButton {
+  text-decoration: none;
+  background: #d5ff66;
+  border: 1px solid #d5ff66;
+  color: #101214;
+}
+
+.dashboardPage a.dashboardPrimaryButton:hover {
+  background: #e2ff94;
+  border-color: #e2ff94;
+  color: #101214;
+}

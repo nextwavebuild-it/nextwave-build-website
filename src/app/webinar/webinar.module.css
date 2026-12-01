@@ -1,0 +1,1371 @@
+/* ==========================================
+   NEXTWAVE BUILD — WEBINAR LANDING PAGE
+========================================== */
+
+.page {
+  --webinar-accent: #d5ff66;
+  --webinar-background: #101214;
+  --webinar-text: #f5f5f5;
+  --webinar-muted: #a5adaa;
+
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #090d0a;
+  color: var(--webinar-text);
+
+  font-family: var(--body);
+}
+
+/* ==========================================
+   DECORATIVE BACKGROUND
+========================================== */
+
+.backgroundGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 42% 48%,
+      rgba(155, 210, 52, 0.13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(131, 190, 32, 0.12),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #090d0a 0%, #101610 52%, #090d0a 100%);
+}
+
+.backgroundWaves {
+  position: absolute;
+
+  left: -12%;
+  bottom: -12%;
+
+  width: 124%;
+  height: 85%;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background-image: url("/assets/webinar/webinar-wave-lines.webp");
+
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+
+  opacity: 0.14;
+
+  mix-blend-mode: screen;
+
+  mask-image: linear-gradient(to bottom, transparent, #000 55%, #000);
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.55fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(30px, 3vw, 55px);
+
+  width: 100%;
+  max-width: 1780px;
+
+  padding: 45px clamp(30px, 6vw, 110px);
+
+  margin: 0 auto;
+}
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+  position: relative;
+  min-width: 0;
+}
+
+.logoWrapper {
+  position: relative;
+  z-index: 2;
+
+  margin-bottom: 48px;
+}
+
+.logo {
+  display: block;
+
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* Webinar badge */
+
+.webinarBadge {
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 8px 15px;
+  margin-bottom: 23px;
+
+  border: 1px solid rgba(213, 255, 102, 0.35);
+  border-radius: 40px;
+
+  background: rgba(213, 255, 102, 0.06);
+  color: var(--webinar-accent);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+/* Hero headline */
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  margin: 0 0 20px;
+
+  font-family: var(--body);
+
+  font-size: clamp(48px, 5.2vw, 88px);
+  font-weight: 800;
+
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+
+  color: var(--webinar-text);
+}
+
+.heading span {
+  display: block;
+  color: var(--webinar-accent);
+}
+
+.topicLine {
+  margin: 0 0 17px;
+
+  color: #ffffff;
+
+  font-size: clamp(17px, 1.65vw, 25px);
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.topicLine span {
+  color: var(--webinar-accent);
+  padding: 0 3px;
+}
+
+.description {
+  position: relative;
+
+  max-width: 420px;
+
+  margin: 0;
+
+  color: var(--webinar-muted);
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   LAPTOP VISUAL
+========================================== */
+
+.laptopVisual {
+  position: absolute;
+
+  right: -15px;
+  bottom: 65px;
+
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 65%;
+  height: auto;
+
+  margin: 0;
+
+  pointer-events: none;
+}
+
+.laptopGlow {
+  position: absolute;
+
+  right: 5%;
+  bottom: 0;
+
+  width: 65%;
+  height: 80%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(184, 255, 65, 0.22),
+    transparent 70%
+  );
+
+  filter: blur(25px);
+}
+
+.laptop {
+  position: relative;
+
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 15px 35px rgba(166, 255, 36, 0.12));
+}
+/* ==========================================
+   TOPIC CARDS
+========================================== */
+
+.topicCards {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 45px;
+}
+
+.topicCard {
+  min-width: 0;
+
+  padding: 18px 15px;
+
+  border: 1px solid rgba(213, 255, 102, 0.18);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(32, 44, 22, 0.7),
+    rgba(16, 22, 14, 0.85)
+  );
+
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.topicCard > svg {
+  color: var(--webinar-accent);
+  margin-bottom: 9px;
+}
+
+.topicCard h2 {
+  margin: 0 0 5px;
+
+  color: #f5f5f5;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+.topicCard p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  color: var(--webinar-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .topicCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--webinar-accent);
+  }
+}
+
+/* ==========================================
+   WEBINAR EVENT DETAILS
+========================================== */
+
+.eventDetails {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin-top: 22px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.eventItem {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.eventItem > svg {
+  flex-shrink: 0;
+  color: var(--webinar-accent);
+}
+
+.eventItem span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: var(--webinar-muted);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.07em;
+}
+
+.eventItem strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+/* ==========================================
+   REGISTRATION FORM CARD
+========================================== */
+
+.formSection {
+  position: relative;
+  z-index: 3;
+
+  min-width: 0;
+  width: 100%;
+}
+
+.formCard {
+  position: relative;
+
+  width: 100%;
+
+  padding: clamp(26px, 3vw, 44px);
+
+  border: 1px solid rgba(213, 255, 102, 0.3);
+  border-radius: 22px;
+
+  background: linear-gradient(150deg, #1b2119, #111610 55%, #131a10);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.45),
+    0 0 50px rgba(213, 255, 102, 0.04);
+}
+
+.formHeader {
+  margin-bottom: 27px;
+}
+
+.formEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 14px;
+
+  color: var(--webinar-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.09em;
+}
+
+.statusDot {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--webinar-accent);
+
+  box-shadow: 0 0 12px rgba(213, 255, 102, 0.6);
+}
+
+.formHeader h2 {
+  margin: 0 0 12px;
+
+  font-family: var(--body);
+
+  font-size: clamp(29px, 2.6vw, 40px);
+  font-weight: 800;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  color: #ffffff;
+}
+
+.formHeader p {
+  margin: 0;
+
+  color: var(--webinar-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.field label {
+  color: #f0f2ed;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--webinar-accent);
+}
+
+.inputWrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 54px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.inputWrapper > svg:first-child {
+  position: absolute;
+  left: 15px;
+
+  color: var(--webinar-accent);
+
+  pointer-events: none;
+}
+
+.inputWrapper input,
+.inputWrapper select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 14px 15px 14px 46px;
+
+  border: none;
+  border-radius: 9px;
+
+  outline: none;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.inputWrapper input::placeholder {
+  color: #929b91;
+  opacity: 1;
+}
+
+.inputWrapper select {
+  appearance: none;
+
+  padding-right: 40px;
+
+  cursor: pointer;
+}
+
+.inputWrapper select:invalid {
+  color: #929b91;
+}
+
+.inputWrapper select option {
+  background: #171d15;
+  color: #ffffff;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 15px;
+
+  color: #a5adaa;
+
+  pointer-events: none;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--webinar-accent);
+
+  box-shadow: 0 0 0 3px rgba(213, 255, 102, 0.09);
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  width: 100%;
+  min-height: 60px;
+
+  margin-top: 7px;
+  padding: 15px 18px;
+
+  border: 1px solid var(--webinar-accent);
+  border-radius: 9px;
+
+  background: var(--webinar-accent);
+  color: #101214;
+
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 0.035em;
+
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.submitButton:not(:disabled):hover {
+  transform: translateY(-2px);
+
+  background: #e5ff9c;
+
+  box-shadow: 0 8px 28px rgba(213, 255, 102, 0.17);
+}
+
+/* Preserve CTA appearance for local UI review */
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* ==========================================
+   PRIVACY MESSAGE
+========================================== */
+
+.privacyNote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #9da89b;
+}
+
+.privacyNote > svg {
+  flex-shrink: 0;
+  color: var(--webinar-accent);
+}
+
+.privacyNote p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   SMALLER DESKTOPS
+========================================== */
+
+@media (max-width: 1200px) {
+  .container {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+
+    gap: 30px;
+    padding-inline: 35px;
+  }
+
+  .logoWrapper {
+    margin-bottom: 30px;
+  }
+
+  .topicCard {
+    padding: 15px 11px;
+  }
+
+  .topicCard h2 {
+    font-size: 12px;
+  }
+
+  .eventDetails {
+    gap: 10px;
+  }
+
+  .eventItem {
+    gap: 8px;
+  }
+
+  .eventItem > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .eventItem strong {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 950px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 720px;
+
+    gap: 35px;
+
+    padding: 35px 30px 50px;
+  }
+
+  .heading {
+    font-size: clamp(52px, 8vw, 76px);
+  }
+
+  .description {
+    max-width: 520px;
+  }
+
+  .laptopVisual {
+    justify-content: center;
+
+    height: 230px;
+
+    margin-top: 5px;
+  }
+
+  .laptop {
+    width: min(80%, 430px);
+  }
+
+  .formCard {
+    padding: 35px;
+  }
+
+  .topicCard {
+    padding: 20px 15px;
+  }
+
+  .topicCard h2 {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .container {
+    gap: 26px;
+
+    padding: 26px 20px 35px;
+  }
+
+  .logoWrapper {
+    margin-bottom: 26px;
+  }
+
+  .logo {
+    width: 190px;
+  }
+
+  .webinarBadge {
+    margin-bottom: 17px;
+
+    padding: 7px 11px;
+
+    font-size: 9px;
+  }
+
+  .heading {
+    margin-bottom: 16px;
+
+    font-size: clamp(40px, 10vw, 58px);
+
+    line-height: 1.04;
+    letter-spacing: -0.06em;
+  }
+
+  .topicLine {
+    margin-bottom: 13px;
+
+    font-size: clamp(15px, 4vw, 20px);
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .laptopVisual {
+    height: 170px;
+
+    margin-top: 0;
+  }
+
+  .laptop {
+    width: min(90%, 300px);
+  }
+
+  .topicCards {
+    gap: 7px;
+
+    margin-top: 0;
+  }
+
+  .topicCard {
+    padding: 12px 9px;
+
+    border-radius: 9px;
+  }
+
+  .topicCard > svg {
+    width: 23px;
+    height: 23px;
+
+    margin-bottom: 5px;
+  }
+
+  .topicCard h2 {
+    font-size: 11px;
+  }
+
+  .topicCard p {
+    font-size: 10px;
+  }
+
+  .eventDetails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px 10px;
+
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .eventItem strong {
+    font-size: 11px;
+  }
+
+  .eventItem span {
+    font-size: 8px;
+  }
+
+  .formCard {
+    padding: 25px 20px;
+
+    border-radius: 16px;
+  }
+
+  .formHeader {
+    margin-bottom: 23px;
+  }
+
+  .formHeader h2 {
+    font-size: 30px;
+  }
+
+  .formFields {
+    gap: 15px;
+  }
+
+  .inputWrapper input,
+  .inputWrapper select {
+    font-size: 16px;
+  }
+
+  .submitButton {
+    font-size: 12px;
+    min-height: 56px;
+  }
+
+  .backgroundWaves {
+    width: 170%;
+    height: 65%;
+
+    left: -35%;
+    bottom: 0;
+
+    opacity: 0.1;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 15px;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+  .formCard {
+    padding: 22px 15px;
+  }
+
+  .topicCard {
+    padding-inline: 7px;
+  }
+
+  .formHeader h2 {
+    font-size: 27px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .topicCard,
+  .inputWrapper,
+  .submitButton {
+    transition: none;
+  }
+
+  .topicCard:hover,
+  .submitButton:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   WEBINAR — RESPONSIVE BACKGROUND REFINEMENT
+========================================== */
+
+@media (max-width: 950px) {
+  .backgroundGlow::before {
+    width: 700px;
+    height: 700px;
+
+    top: -180px;
+    left: 30%;
+
+    border-width: 85px;
+
+    opacity: 0.6;
+  }
+
+  .backgroundGlow::after {
+    width: 500px;
+    height: 350px;
+
+    left: 20%;
+  }
+}
+
+@media (max-width: 600px) {
+  .backgroundGlow::before {
+    width: 500px;
+    height: 500px;
+
+    top: -120px;
+    left: 20%;
+
+    border-width: 60px;
+
+    opacity: 0.4;
+  }
+
+  .backgroundGlow::after {
+    width: 100%;
+
+    left: 0;
+    top: 25%;
+  }
+
+  .backgroundWaves {
+    opacity: 0.04;
+  }
+}
+
+/* ==========================================
+   WEBINAR — RESPONSIVE LAPTOP POSITIONING
+========================================== */
+
+@media (max-width: 950px) {
+  .laptopVisual {
+    position: relative;
+
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    height: 200px;
+
+    justify-content: center;
+
+    margin-top: 10px;
+  }
+
+  .laptop {
+    width: min(80%, 380px);
+  }
+
+  .topicCards {
+    margin-top: 0;
+  }
+
+  .topicCard {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .laptopVisual {
+    height: 140px;
+  }
+
+  .laptop {
+    width: min(80%, 260px);
+  }
+
+  .topicCard {
+    min-height: 105px;
+    padding: 12px 9px;
+  }
+
+  .eventDetails {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+}
+
+/* ==========================================
+   WEBINAR — MOBILE FORM FIRST LAYOUT
+========================================== */
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .formSection {
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .hero {
+    grid-row: 2;
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   WEBINAR — MOBILE LOGO AND FORM FIRST
+========================================== */
+
+/* Hide mobile logo on desktop */
+
+.mobileLogo {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-top: 24px;
+  }
+
+  /* Logo at the top */
+
+  .mobileLogo {
+    display: flex;
+    grid-row: 1;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 0;
+  }
+
+  .mobileLogoImage {
+    display: block;
+
+    width: 220px;
+    max-width: 85%;
+    height: auto;
+
+    object-fit: contain;
+  }
+
+  /* Registration form below logo */
+
+  .formSection {
+    grid-row: 2;
+    width: 100%;
+  }
+
+  /* Hero below registration form */
+
+  .hero {
+    grid-row: 3;
+    width: 100%;
+  }
+
+  /* Hide the original desktop logo */
+
+  .logoWrapper {
+    display: none;
+  }
+}
+
+/* ==========================================
+   WEBINAR — FORM VALIDATION
+========================================== */
+
+.inputWrapper.inputError {
+  border-color: #f87171;
+
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.06);
+}
+
+.inputWrapper.inputError:focus-within {
+  border-color: #f87171;
+
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+}
+
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 6px;
+
+  margin: 0;
+
+  color: #fca5a5;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+.fieldError svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================
+   SUBMISSION ERROR
+========================================== */
+
+.submitError {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  border-radius: 8px;
+
+  background: rgba(248, 113, 113, 0.07);
+
+  color: #fca5a5;
+}
+
+.submitError > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.submitError p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SUBMISSION LOADING STATE
+========================================== */
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.inputWrapper input:disabled,
+.inputWrapper select:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.spinner {
+  animation: webinarSpin 800ms linear infinite;
+}
+
+@keyframes webinarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   REGISTRATION SUCCESS STATE
+========================================== */
+
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 450px;
+
+  padding: 25px 0;
+
+  text-align: center;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+
+  width: 100px;
+  height: 100px;
+
+  margin-bottom: 25px;
+
+  border: 1px solid rgba(213, 255, 102, 0.25);
+  border-radius: 50%;
+
+  background: rgba(213, 255, 102, 0.07);
+
+  color: var(--webinar-accent);
+
+  box-shadow: 0 0 45px rgba(213, 255, 102, 0.08);
+}
+
+.successEyebrow {
+  margin-bottom: 15px;
+
+  color: var(--webinar-accent);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.successState h2 {
+  margin: 0 0 17px;
+
+  color: #ffffff;
+
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 800;
+
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.successState > p {
+  max-width: 380px;
+
+  margin: 0;
+
+  color: var(--webinar-muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.successEvent {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  margin: 30px 0;
+  padding: 20px 0;
+
+  width: 100%;
+
+  justify-content: center;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.successEvent > svg {
+  color: var(--webinar-accent);
+  flex-shrink: 0;
+}
+
+.successEvent > div {
+  text-align: left;
+}
+
+.successEvent span {
+  display: block;
+
+  color: var(--webinar-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.successEvent strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.successState .submitButton {
+  text-decoration: none;
+}
+
+/* ==========================================
+   MOBILE FORM FEEDBACK
+========================================== */
+
+@media (max-width: 600px) {
+  .successState {
+    min-height: 380px;
+    padding: 15px 0;
+  }
+
+  .successIcon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .successState h2 {
+    font-size: 30px;
+  }
+
+  .successState > p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

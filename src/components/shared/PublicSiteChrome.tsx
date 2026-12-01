@@ -14,10 +14,21 @@ export default function PublicSiteChrome({
 }) {
   const pathname = usePathname();
 
+  // Blog CMS admin pages
   const isBlogAdmin =
     pathname === "/blog-admin" || pathname.startsWith("/blog-admin/");
 
-  if (isBlogAdmin) {
+  // Webinar landing page
+  const isWebinar = pathname === "/webinar";
+
+  // Webinar management pages
+  const isWebinarAdmin =
+    pathname === "/webinar-admin" || pathname.startsWith("/webinar-admin/");
+
+  // Pages that require an independent layout
+  const isStandalonePage = isBlogAdmin || isWebinar || isWebinarAdmin;
+
+  if (isStandalonePage) {
     return <>{children}</>;
   }
 
