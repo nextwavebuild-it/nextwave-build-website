@@ -28,7 +28,13 @@ import type {
 
 import styles from "@/app/webinar/webinar.module.css";
 
-// Keep disabled until the submission API is implemented.
+import {
+  trackWebinarFormStart,
+  trackWebinarRegistration,
+  trackWebinarFormError,
+} from "@/lib/webinar-analytics";
+
+// Enable live webinar registration submissions.
 const SUBMISSION_API_READY = true;
 
 const INITIAL_VALUES: WebinarFormValues = {
@@ -52,7 +58,14 @@ export default function WebinarForm() {
 
   const submittingRef = useRef(false);
 
+  const formStartedRef = useRef(false);
+
   function updateField(field: keyof WebinarFormValues, value: string) {
+    if (!formStartedRef.current && value.trim()) {
+      formStartedRef.current = true;
+      trackWebinarFormStart();
+    }
+
     setValues((previous) => ({
       ...previous,
       [field]: value,
@@ -136,10 +149,15 @@ export default function WebinarForm() {
         throw new Error("Submission failed.");
       }
 
+      // Registration successfully stored in Supabase.
+      trackWebinarRegistration(result.data.webinar_interest);
+
       setIsSuccessful(true);
       setValues(INITIAL_VALUES);
       setErrors({});
     } catch {
+      trackWebinarFormError();
+
       setSubmitError(
         "We could not complete your registration. Please try again.",
       );

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
 import PublicSiteChrome from "@/components/shared/PublicSiteChrome";
+import PublicAnalytics from "@/components/shared/PublicAnalytics";
 
 import "./globals.css";
 
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <PublicSiteChrome>{children}</PublicSiteChrome>
 
-        <GoogleAnalytics gaId="G-2DQPE4XF70" />
+        <PublicAnalytics />
       </body>
     </html>
   );
