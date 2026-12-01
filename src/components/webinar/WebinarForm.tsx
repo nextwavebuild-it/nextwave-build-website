@@ -206,14 +206,14 @@ export default function WebinarForm() {
               webinar. Our team will contact you with further details.
             </p>
 
-            <div className={styles.successEvent}>
+            {/* <div className={styles.successEvent}>
               <CalendarDays size={27} aria-hidden="true" />
 
               <div>
                 <span>WEBINAR DATE</span>
                 <strong>07 December 2026</strong>
               </div>
-            </div>
+            </div> */}
 
             <Link href="/" className={styles.submitButton}>
               BACK TO HOMEPAGE

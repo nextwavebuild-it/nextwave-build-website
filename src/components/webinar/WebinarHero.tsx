@@ -98,14 +98,14 @@ export default function WebinarHero() {
 
       {/* Event information */}
       <div className={styles.eventDetails}>
-        <div className={styles.eventItem}>
+        {/* <div className={styles.eventItem}>
           <CalendarDays size={25} aria-hidden="true" />
 
           <div>
             <span>WEBINAR DATE</span>
             <strong>07 December 2026</strong>
           </div>
-        </div>
+        </div> */}
 
         <div className={styles.eventItem}>
           <Clock3 size={25} aria-hidden="true" />
