@@ -1,9 +1,32 @@
 import { z } from "zod";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
+// ==========================================
+// WEBINAR CONFIGURATION
+// ==========================================
+
 export const WEBINAR_INTERESTS = ["AI", "E-Commerce", "Dropshipping"] as const;
 
 export const WEBINAR_CAMPAIGN_DATE = "2026-12-07";
+
+// ==========================================
+// CONSENT CONFIGURATION
+// ==========================================
+
+export const WEBINAR_CONSENT_VERSION = "webinar-contact-v1";
+
+export const WEBINAR_CONSENT_TEXT =
+  "I have read the Privacy Policy and consent to being contacted by NextWave Build regarding this webinar.";
+
+export const WEBINAR_PRIVACY_POLICY_URL =
+  "https://nextwavebuild.com/documents/privacy-policy.pdf";
+
+export const WEBINAR_TERMS_URL =
+  "https://nextwavebuild.com/documents/terms-and-conditions.pdf";
+
+// ==========================================
+// REGISTRATION VALIDATION SCHEMA
+// ==========================================
 
 export const webinarLeadSchema = z.object({
   full_name: z
@@ -52,7 +75,16 @@ export const webinarLeadSchema = z.object({
 
       return phone.number;
     }),
+
+  // Mandatory webinar registration consent.
+  consent_given: z.literal(true, {
+    error: "Please provide your consent before registering.",
+  }),
 });
+
+// ==========================================
+// TYPES
+// ==========================================
 
 export type WebinarLeadInput = z.input<typeof webinarLeadSchema>;
 
@@ -64,6 +96,7 @@ export type WebinarFormValues = {
   webinar_interest: string;
   email: string;
   phone: string;
+  consent_given: boolean;
 };
 
 export type WebinarFormErrors = Partial<

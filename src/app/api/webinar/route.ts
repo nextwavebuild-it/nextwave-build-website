@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import {
   webinarLeadSchema,
   WEBINAR_CAMPAIGN_DATE,
+  WEBINAR_CONSENT_VERSION,
 } from "@/lib/webinar-validation";
 
 import { createWebinarServerClient } from "@/lib/webinar-supabase/server";
@@ -80,8 +81,11 @@ export async function POST(request: Request) {
 
     const supabase = createWebinarServerClient();
 
+    // Generate consent timestamp on the server.
+    const consentTimestamp = new Date().toISOString();
+
     // ==========================================
-    // 5. SAVE LEAD TO SUPABASE
+    // 5. SAVE LEAD AND CONSENT TO SUPABASE
     // ==========================================
 
     const { error } = await supabase.from("webinar_leads").insert({
@@ -91,6 +95,11 @@ export async function POST(request: Request) {
       email: lead.email,
       phone: lead.phone,
       campaign_date: WEBINAR_CAMPAIGN_DATE,
+
+      // Validated customer consent.
+      consent_given: lead.consent_given,
+      consent_given_at: consentTimestamp,
+      consent_version: WEBINAR_CONSENT_VERSION,
     });
 
     if (error) {

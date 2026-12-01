@@ -1369,3 +1369,146 @@
     animation: none;
   }
 }
+
+/* ==========================================
+   WEBINAR REGISTRATION CONSENT
+========================================== */
+
+.consentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.consentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.consentCheckbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.consentCheckbox:checked {
+  background-color: #d5ff66;
+  border-color: #d5ff66;
+}
+
+.consentCheckbox::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #101214;
+  border-bottom: 2px solid #101214;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 150ms ease;
+}
+
+.consentCheckbox:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.consentCheckbox:focus-visible {
+  outline: 2px solid #d5ff66;
+  outline-offset: 3px;
+}
+
+.consentCheckbox[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.consentCheckbox:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.consentLabel {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.consentLink {
+  color: #d5ff66;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.consentLink:hover {
+  color: #ffffff;
+}
+
+.consentRequired {
+  color: #d5ff66;
+}
+
+.policyLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.policyLinks a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.policyLinks a:hover {
+  color: #d5ff66;
+}
+
+.consentLink:focus-visible,
+.policyLinks a:focus-visible {
+  outline: 2px solid #d5ff66;
+  outline-offset: 3px;
+}
+
+.submitButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .consentLabel {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .consentCheckbox {
+    width: 19px;
+    height: 19px;
+  }
+
+  .policyLinks {
+    gap: 6px;
+  }
+}

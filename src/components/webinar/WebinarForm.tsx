@@ -16,10 +16,15 @@ import {
   LoaderCircle,
   CheckCircle2,
   AlertCircle,
-  CalendarDays,
 } from "lucide-react";
 
-import { webinarLeadSchema, WEBINAR_INTERESTS } from "@/lib/webinar-validation";
+import {
+  webinarLeadSchema,
+  WEBINAR_INTERESTS,
+  WEBINAR_CONSENT_TEXT,
+  WEBINAR_PRIVACY_POLICY_URL,
+  WEBINAR_TERMS_URL,
+} from "@/lib/webinar-validation";
 
 import type {
   WebinarFormValues,
@@ -43,6 +48,7 @@ const INITIAL_VALUES: WebinarFormValues = {
   webinar_interest: "",
   email: "",
   phone: "",
+  consent_given: false,
 };
 
 export default function WebinarForm() {
@@ -60,8 +66,11 @@ export default function WebinarForm() {
 
   const formStartedRef = useRef(false);
 
-  function updateField(field: keyof WebinarFormValues, value: string) {
-    if (!formStartedRef.current && value.trim()) {
+  function updateField<K extends keyof WebinarFormValues>(
+    field: K,
+    value: WebinarFormValues[K],
+  ) {
+    if (!formStartedRef.current && typeof value === "string" && value.trim()) {
       formStartedRef.current = true;
       trackWebinarFormStart();
     }
@@ -442,6 +451,51 @@ export default function WebinarForm() {
                 {renderError("phone")}
               </div>
 
+              {/* Mandatory webinar registration consent */}
+
+              <div className={styles.consentSection}>
+                <div className={styles.consentRow}>
+                  <input
+                    id="consent-given"
+                    name="consent_given"
+                    type="checkbox"
+                    className={styles.consentCheckbox}
+                    checked={values.consent_given}
+                    onChange={(event) =>
+                      updateField("consent_given", event.target.checked)
+                    }
+                    aria-invalid={!!errors.consent_given}
+                    aria-describedby={
+                      errors.consent_given ? "consent_given-error" : undefined
+                    }
+                    disabled={isSubmitting}
+                    required
+                  />
+
+                  <label
+                    htmlFor="consent-given"
+                    className={styles.consentLabel}
+                  >
+                    {WEBINAR_CONSENT_TEXT.split("Privacy Policy")[0]}
+
+                    <a
+                      href={WEBINAR_PRIVACY_POLICY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.consentLink}
+                    >
+                      Privacy Policy
+                    </a>
+
+                    {WEBINAR_CONSENT_TEXT.split("Privacy Policy")[1]}
+
+                    <span className={styles.consentRequired}> *</span>
+                  </label>
+                </div>
+
+                {renderError("consent_given")}
+              </div>
+
               {/* Submission error */}
 
               {submitError && (
@@ -457,7 +511,7 @@ export default function WebinarForm() {
               <button
                 type="submit"
                 className={styles.submitButton}
-                disabled={isSubmitting}
+                disabled={isSubmitting || !values.consent_given}
               >
                 {isSubmitting ? (
                   <>
@@ -478,12 +532,36 @@ export default function WebinarForm() {
 
               {/* Privacy message */}
 
+              {/* Privacy message */}
+
               <div className={styles.privacyNote}>
-                <ShieldCheck size={17} aria-hidden="true" />
+                <ShieldCheck size={16} aria-hidden="true" />
 
                 <p>
                   Your details will be used to contact you about the webinar.
                 </p>
+              </div>
+
+              {/* Policy document links */}
+
+              <div className={styles.policyLinks}>
+                <a
+                  href={WEBINAR_PRIVACY_POLICY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Privacy Policy
+                </a>
+
+                <span aria-hidden="true">·</span>
+
+                <a
+                  href={WEBINAR_TERMS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Terms &amp; Conditions
+                </a>
               </div>
             </form>
           </>
